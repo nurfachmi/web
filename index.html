@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script>
+        (function () {
+            var appearance = 'system';
+            var locale = 'id';
+
+            try {
+                appearance = window.localStorage.getItem('appearance') || 'system';
+                locale = window.localStorage.getItem('locale') || 'id';
+            } catch (e) {}
+
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var isDark = appearance === 'dark' || (appearance === 'system' && prefersDark);
+
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+            }
+
+            document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+
+            if (locale === 'en') {
+                document.documentElement.lang = 'en';
+            }
+        })();
+    </script>
+
+    <title>Ilmu yang Menerangi</title>
+    <meta name="description" content="Nurfachmi Institute — akademi keterampilan yang memadukan ilmu, adab, dan karya nyata." data-i18n-content="meta.description">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpolygon points='20.00,1.00 25.56,6.56 33.44,6.56 33.44,14.44 39.00,20.00 33.44,25.56 33.44,33.44 25.56,33.44 20.00,39.00 14.44,33.44 6.56,33.44 6.56,25.56 1.00,20.00 6.56,14.44 6.56,6.56 14.44,6.56' fill='%230f5e4a'/%3E%3Ccircle cx='20' cy='20' r='4.5' fill='%23c9a24b'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=amiri:400,700|fraunces:500,600,700,500i,600i,700i|plus-jakarta-sans:400,500,600,700">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="page">
+        <a href="#main" class="skip-link">Skip to content</a>
+
+        <header class="site-header" id="siteHeader">
+            <nav class="navbar">
+                <a href="#top" class="brand">
+                    <svg viewBox="0 0 40 40" aria-hidden="true" class="mark brand-mark">
+                        <polygon points="20.00,1.00 25.56,6.56 33.44,6.56 33.44,14.44 39.00,20.00 33.44,25.56 33.44,33.44 25.56,33.44 20.00,39.00 14.44,33.44 6.56,33.44 6.56,25.56 1.00,20.00 6.56,14.44 6.56,6.56 14.44,6.56" fill="currentColor"/>
+                        <polygon points="20.00,7.50 23.66,11.16 28.84,11.16 28.84,16.34 32.50,20.00 28.84,23.66 28.84,28.84 23.66,28.84 20.00,32.50 16.34,28.84 11.16,28.84 11.16,23.66 7.50,20.00 11.16,16.34 11.16,11.16 16.34,11.16" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+                        <circle cx="20" cy="20" r="4.5" fill="var(--gold)"/>
+                    </svg>
+                    <span class="brand-text">Nurfachmi <span class="brand-light">Institute</span></span>
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="#about" data-i18n="nav.about">Tentang</a></li>
+                    <li><a href="#programs" data-i18n="nav.programs">Program</a></li>
+                    <li><a href="#values" data-i18n="nav.values">Nilai</a></li>
+                    <li><a href="#journey" data-i18n="nav.journey">Perjalanan</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Kontak</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <div class="lang-toggle" role="group" aria-label="Bahasa" data-i18n-aria="nav.language">
+                        <button type="button" class="lang-btn" data-locale="id" lang="id" aria-pressed="true">id</button>
+                        <button type="button" class="lang-btn" data-locale="en" lang="en" aria-pressed="false">en</button>
+                    </div>
+
+                    <a href="#contact" class="btn btn-primary btn-pill join-btn" data-i18n="nav.join">Bergabung</a>
+
+                    <button type="button" class="btn btn-ghost menu-btn" id="menuOpen" aria-label="Buka menu" data-i18n-aria="nav.menu" aria-haspopup="dialog" aria-controls="mobileMenu" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" x2="20" y1="12" y2="12"/>
+                            <line x1="4" x2="20" y1="6" y2="6"/>
+                            <line x1="4" x2="20" y1="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <div class="sheet-overlay" id="sheetOverlay"></div>
+
+        <aside class="sheet" id="mobileMenu" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-describedby="sheetDesc" tabindex="-1" aria-hidden="true">
+            <div class="sheet-header">
+                <h2 id="sheetTitle" class="sheet-title">
+                    <svg viewBox="0 0 40 40" aria-hidden="true" class="mark">
+                        <polygon points="20.00,1.00 25.56,6.56 33.44,6.56 33.44,14.44 39.00,20.00 33.44,25.56 33.44,33.44 25.56,33.44 20.00,39.00 14.44,33.44 6.56,33.44 6.56,25.56 1.00,20.00 6.56,14.44 6.56,6.56 14.44,6.56" fill="currentColor"/>
+                        <polygon points="20.00,7.50 23.66,11.16 28.84,11.16 28.84,16.34 32.50,20.00 28.84,23.66 28.84,28.84 23.66,28.84 20.00,32.50 16.34,28.84 11.16,28.84 11.16,23.66 7.50,20.00 11.16,16.34 11.16,11.16 16.34,11.16" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+                        <circle cx="20" cy="20" r="4.5" fill="var(--gold)"/>
+                    </svg>
+                    Nurfachmi Institute
+                </h2>
+                <p id="sheetDesc" class="sr-only" data-i18n="nav.menu">Buka menu</p>
+            </div>
+
+            <button type="button" class="sheet-close" id="menuClose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+                <span class="sr-only">Close</span>
+            </button>
+
+            <ul class="sheet-links">
+                <li><a href="#about" data-sheet-close data-i18n="nav.about">Tentang</a></li>
+                <li><a href="#programs" data-sheet-close data-i18n="nav.programs">Program</a></li>
+                <li><a href="#values" data-sheet-close data-i18n="nav.values">Nilai</a></li>
+                <li><a href="#journey" data-sheet-close data-i18n="nav.journey">Perjalanan</a></li>
+                <li><a href="#contact" data-sheet-close data-i18n="nav.contact">Kontak</a></li>
+            </ul>
+
+            <div class="sheet-footer">
+                <a href="#contact" class="btn btn-primary btn-pill sheet-join" data-sheet-close data-i18n="nav.join">Bergabung</a>
+            </div>
+        </aside>
+
+        <main id="main">
+            <!-- HERO -->
+            <section id="top" class="hero">
+                <svg aria-hidden="true" class="pattern hero-pattern">
+                    <defs>
+                        <pattern id="khatam-hero" width="64" height="64" patternUnits="userSpaceOnUse">
+                            <g fill="none" stroke="currentColor" stroke-width="1">
+                                <polygon points="32.00,12.16 37.81,17.97 46.03,17.97 46.03,26.19 51.84,32.00 46.03,37.81 46.03,46.03 37.81,46.03 32.00,51.84 26.19,46.03 17.97,46.03 17.97,37.81 12.16,32.00 17.97,26.19 17.97,17.97 26.19,17.97"/>
+                                <circle cx="32" cy="32" r="7.04"/>
+                                <polygon points="0.00,-12.16 3.56,-8.60 8.60,-8.60 8.60,-3.56 12.16,0.00 8.60,3.56 8.60,8.60 3.56,8.60 0.00,12.16 -3.56,8.60 -8.60,8.60 -8.60,3.56 -12.16,0.00 -8.60,-3.56 -8.60,-8.60 -3.56,-8.60"/>
+                                <polygon points="64.00,-12.16 67.56,-8.60 72.60,-8.60 72.60,-3.56 76.16,0.00 72.60,3.56 72.60,8.60 67.56,8.60 64.00,12.16 60.44,8.60 55.40,8.60 55.40,3.56 51.84,0.00 55.40,-3.56 55.40,-8.60 60.44,-8.60"/>
+                                <polygon points="0.00,51.84 3.56,55.40 8.60,55.40 8.60,60.44 12.16,64.00 8.60,67.56 8.60,72.60 3.56,72.60 0.00,76.16 -3.56,72.60 -8.60,72.60 -8.60,67.56 -12.16,64.00 -8.60,60.44 -8.60,55.40 -3.56,55.40"/>
+                                <polygon points="64.00,51.84 67.56,55.40 72.60,55.40 72.60,60.44 76.16,64.00 72.60,67.56 72.60,72.60 67.56,72.60 64.00,76.16 60.44,72.60 55.40,72.60 55.40,67.56 51.84,64.00 55.40,60.44 55.40,55.40 60.44,55.40"/>
+                                <path d="M32 0V12.16M32 64V51.84M0 32H12.16M64 32H51.84"/>
+                            </g>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#khatam-hero)"/>
+                </svg>
+                <div aria-hidden="true" class="hero-glow"></div>
+
+                <div class="hero-inner">
+                    <svg viewBox="0 0 40 40" aria-hidden="true" class="mark hero-mark">
+                        <polygon points="20.00,1.00 25.56,6.56 33.44,6.56 33.44,14.44 39.00,20.00 33.44,25.56 33.44,33.44 25.56,33.44 20.00,39.00 14.44,33.44 6.56,33.44 6.56,25.56 1.00,20.00 6.56,14.44 6.56,6.56 14.44,6.56" fill="currentColor"/>
+                        <polygon points="20.00,7.50 23.66,11.16 28.84,11.16 28.84,16.34 32.50,20.00 28.84,23.66 28.84,28.84 23.66,28.84 20.00,32.50 16.34,28.84 11.16,28.84 11.16,23.66 7.50,20.00 11.16,16.34 11.16,11.16 16.34,11.16" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+                        <circle cx="20" cy="20" r="4.5" fill="var(--gold)"/>
+                    </svg>
+
+                    <span class="hero-eyebrow">
+                        <span class="hero-eyebrow-dot"></span>
+                        <span data-i18n="hero.eyebrow">Sebuah cita-cita yang sedang dirajut</span>
+                    </span>
+
+                    <h1 class="hero-title">
+                        <span data-i18n="hero.titleLead">Ilmu yang</span>
+                        <span class="hero-title-accent">
+                            <span data-i18n="hero.titleAccent">Menerangi</span>
+                            <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" class="hero-underline">
+                                <path d="M2 9C60 3 140 1 298 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h1>
+
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">Nurfachmi Institute adalah akademi keterampilan yang ingin melahirkan insan berilmu, beradab, dan bermanfaat — siap berkarya untuk umat dan zaman.</p>
+
+                    <div class="hero-actions">
+                        <a href="#vision" class="btn btn-primary btn-pill btn-xl">
+                            <span data-i18n="hero.primaryCta">Kenali Visi Kami</span>
+                            <svg class="icon-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"/>
+                                <path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="#programs" class="btn btn-outline btn-pill btn-xl hero-secondary" data-i18n="hero.secondaryCta">Lihat Program</a>
+                    </div>
+
+                    <a href="#meaning" class="hero-name-link" aria-label="Baca makna nama" data-i18n-aria="hero.nameLine.link">
+                        <span>
+                            <span class="hero-name-word">Nur</span>
+                            <span lang="ar" dir="rtl" class="arabic-inline">نور</span>
+                            <span data-i18n="hero.nameLine.nur">cahaya</span>
+                        </span>
+                        <span aria-hidden="true" class="hero-name-dot">·</span>
+                        <span>
+                            <span class="hero-name-word">Fahmi</span>
+                            <span lang="ar" dir="rtl" class="arabic-inline">فهمي</span>
+                            <span data-i18n="hero.nameLine.fahmi">pemahamanku</span>
+                        </span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- MAKNA NAMA -->
+            <section id="meaning" class="section meaning">
+                <div class="container-md">
+                    <div class="reveal">
+                        <div class="section-heading centered">
+                            <span class="eyebrow" data-i18n="meaning.eyebrow">Makna Nama</span>
+                            <h2 data-i18n="meaning.title">Makna di balik nama</h2>
+                            <div class="star-divider" aria-hidden="true">
+                                <span class="star-line star-line-left"></span>
+                                <svg viewBox="0 0 20 20"><polygon points="10.00,1.00 12.64,3.64 16.36,3.64 16.36,7.36 19.00,10.00 16.36,12.64 16.36,16.36 12.64,16.36 10.00,19.00 7.36,16.36 3.64,16.36 3.64,12.64 1.00,10.00 3.64,7.36 3.64,3.64 7.36,3.64" fill="currentColor"/></svg>
+                                <span class="star-line star-line-right"></span>
+                            </div>
+                            <p class="section-subtitle" data-i18n="meaning.subtitle">Nurfachmi tersusun dari dua kata Arab. Masing-masing bermakna dalam, dan bersama-sama menjadi arah bagi institusi ini.</p>
+                        </div>
+                    </div>
+
+                    <div class="word-grid">
+                        <div class="reveal word-nur">
+                            <article class="word-card">
+                                <svg viewBox="0 0 120 120" aria-hidden="true" class="word-card-star">
+                                    <polygon points="60.00,2.00 76.99,18.99 101.01,18.99 101.01,43.01 118.00,60.00 101.01,76.99 101.01,101.01 76.99,101.01 60.00,118.00 43.01,101.01 18.99,101.01 18.99,76.99 2.00,60.00 18.99,43.01 18.99,18.99 43.01,18.99" fill="currentColor"/>
+                                </svg>
+                                <span lang="ar" dir="rtl" class="word-arabic">نور</span>
+                                <span class="word-latin">Nur</span>
+                                <span class="word-gloss" data-i18n="meaning.words.0.gloss">Cahaya</span>
+                                <p class="word-description" data-i18n="meaning.words.0.description">Cahaya yang menuntun langkah dan menyingkap kegelapan — perumpamaan bagi ilmu yang sejati.</p>
+                            </article>
+                        </div>
+
+                        <div class="word-plus" aria-hidden="true">
+                            <span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14"/>
+                                    <path d="M12 5v14"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="reveal word-fahmi">
+                            <article class="word-card">
+                                <svg viewBox="0 0 120 120" aria-hidden="true" class="word-card-star">
+                                    <polygon points="60.00,2.00 76.99,18.99 101.01,18.99 101.01,43.01 118.00,60.00 101.01,76.99 101.01,101.01 76.99,101.01 60.00,118.00 43.01,101.01 18.99,101.01 18.99,76.99 2.00,60.00 18.99,43.01 18.99,18.99 43.01,18.99" fill="currentColor"/>
+                                </svg>
+                                <span lang="ar" dir="rtl" class="word-arabic">فهمي</span>
+                                <span class="word-latin">Fahmi</span>
+                                <span class="word-gloss" data-i18n="meaning.words.1.gloss">Pemahamanku</span>
+                                <p class="word-description" data-i18n="meaning.words.1.description">Dari kata fahm (pemahaman) dan akhiran -ī (-ku): pemahaman yang tumbuh dan menjadi milik diri sendiri.</p>
+                                <p class="word-note" data-i18n="meaning.words.1.note">Ditulis dengan ejaan “Fachmi”.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div aria-hidden="true" class="connector">
+                        <span></span>
+                    </div>
+
+                    <div class="reveal">
+                        <div class="combined-card">
+                            <svg aria-hidden="true" class="pattern combined-pattern">
+                                <defs>
+                                    <pattern id="khatam-combined" width="56" height="56" patternUnits="userSpaceOnUse">
+                                        <g fill="none" stroke="currentColor" stroke-width="1">
+                                            <polygon points="28.00,10.64 33.08,15.72 40.28,15.72 40.28,22.92 45.36,28.00 40.28,33.08 40.28,40.28 33.08,40.28 28.00,45.36 22.92,40.28 15.72,40.28 15.72,33.08 10.64,28.00 15.72,22.92 15.72,15.72 22.92,15.72"/>
+                                            <circle cx="28" cy="28" r="6.16"/>
+                                            <polygon points="0.00,-10.64 3.12,-7.52 7.52,-7.52 7.52,-3.12 10.64,0.00 7.52,3.12 7.52,7.52 3.12,7.52 0.00,10.64 -3.12,7.52 -7.52,7.52 -7.52,3.12 -10.64,0.00 -7.52,-3.12 -7.52,-7.52 -3.12,-7.52"/>
+                                            <polygon points="56.00,-10.64 59.12,-7.52 63.52,-7.52 63.52,-3.12 66.64,0.00 63.52,3.12 63.52,7.52 59.12,7.52 56.00,10.64 52.88,7.52 48.48,7.52 48.48,3.12 45.36,0.00 48.48,-3.12 48.48,-7.52 52.88,-7.52"/>
+                                            <polygon points="0.00,45.36 3.12,48.48 7.52,48.48 7.52,52.88 10.64,56.00 7.52,59.12 7.52,63.52 3.12,63.52 0.00,66.64 -3.12,63.52 -7.52,63.52 -7.52,59.12 -10.64,56.00 -7.52,52.88 -7.52,48.48 -3.12,48.48"/>
+                                            <polygon points="56.00,45.36 59.12,48.48 63.52,48.48 63.52,52.88 66.64,56.00 63.52,59.12 63.52,63.52 59.12,63.52 56.00,66.64 52.88,63.52 48.48,63.52 48.48,59.12 45.36,56.00 48.48,52.88 48.48,48.48 52.88,48.48"/>
+                                            <path d="M28.0 0V10.64M28.0 56V45.36M0 28.0H10.64M56 28.0H45.36"/>
+                                        </g>
+                                    </pattern>
+                                </defs>
+                                <rect width="100%" height="100%" fill="url(#khatam-combined)"/>
+                            </svg>
+
+                            <span class="combined-label" data-i18n="meaning.combinedLabel">Bila disatukan</span>
+                            <p lang="ar" dir="rtl" class="combined-arabic">نور فهمي</p>
+                            <h3 class="combined-title">“<span data-i18n="meaning.combined">Cahaya Pemahamanku</span>”</h3>
+
+                            <div class="star-divider" aria-hidden="true">
+                                <span class="star-line star-line-left"></span>
+                                <svg viewBox="0 0 20 20"><polygon points="10.00,1.00 12.64,3.64 16.36,3.64 16.36,7.36 19.00,10.00 16.36,12.64 16.36,16.36 12.64,16.36 10.00,19.00 7.36,16.36 3.64,16.36 3.64,12.64 1.00,10.00 3.64,7.36 3.64,3.64 7.36,3.64" fill="currentColor"/></svg>
+                                <span class="star-line star-line-right"></span>
+                            </div>
+
+                            <p class="combined-philosophy" data-i18n="meaning.philosophy">Ilmu baru benar-benar menerangi ketika ia dipahami — bukan sekadar dihafal atau dikumpulkan. Karena itu Nurfachmi Institute mengutamakan pemahaman: belajar sampai mengerti, lalu mengamalkan dan membagikannya, agar pemahaman itu menjadi cahaya bagi diri sendiri dan orang lain.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal">
+                        <figure class="verse">
+                            <blockquote>
+                                <p lang="ar" dir="rtl" class="verse-arabic">فَفَهَّمْنَاهَا سُلَيْمَانَ</p>
+                                <p class="verse-translation">“<span data-i18n="meaning.verse.translation">Maka Kami memberikan pemahaman (tentang hukum yang lebih tepat) kepada Sulaiman.</span>”</p>
+                            </blockquote>
+                            <figcaption class="verse-source" data-i18n="meaning.verse.source">QS. Al-Anbiya [21]: 79</figcaption>
+                            <p class="verse-reflection" data-i18n="meaning.verse.reflection">Pemahaman adalah karunia dari Allah — maka ia diusahakan dengan sungguh-sungguh, dan dimohonkan dengan rendah hati.</p>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TENTANG -->
+            <section id="about" class="section about">
+                <div class="container-lg about-grid">
+                    <div class="reveal">
+                        <div class="section-heading left">
+                            <span class="eyebrow" data-i18n="about.eyebrow">Tentang Kami</span>
+                            <h2 data-i18n="about.title">Berawal dari sebuah nama, tumbuh menjadi sebuah amanah</h2>
+                        </div>
+                        <div class="about-text">
+                            <p data-i18n="about.paragraphs.0">Nama “Nurfachmi” diambil dari nama pendirinya. Di dalamnya ada dua kata: nur — cahaya, dan fahmi — pemahamanku. Dari situlah lahir keyakinan sederhana: ilmu yang dipahami adalah cahaya yang menuntun, bukan sekadar kumpulan informasi.</p>
+                            <p data-i18n="about.paragraphs.1">Nurfachmi Institute dicita-citakan sebagai tempat belajar keterampilan yang relevan dengan zaman, tanpa melepaskan akhlak dan nilai. Tempat orang datang untuk belajar, lalu pulang membawa kemampuan untuk memberi manfaat.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal">
+                        <figure class="quote-card">
+                            <svg aria-hidden="true" class="pattern quote-pattern">
+                                <defs>
+                                    <pattern id="khatam-about" width="64" height="64" patternUnits="userSpaceOnUse">
+                                        <g fill="none" stroke="currentColor" stroke-width="1">
+                                            <polygon points="32.00,12.16 37.81,17.97 46.03,17.97 46.03,26.19 51.84,32.00 46.03,37.81 46.03,46.03 37.81,46.03 32.00,51.84 26.19,46.03 17.97,46.03 17.97,37.81 12.16,32.00 17.97,26.19 17.97,17.97 26.19,17.97"/>
+                                            <circle cx="32" cy="32" r="7.04"/>
+                                            <polygon points="0.00,-12.16 3.56,-8.60 8.60,-8.60 8.60,-3.56 12.16,0.00 8.60,3.56 8.60,8.60 3.56,8.60 0.00,12.16 -3.56,8.60 -8.60,8.60 -8.60,3.56 -12.16,0.00 -8.60,-3.56 -8.60,-8.60 -3.56,-8.60"/>
+                                            <polygon points="64.00,-12.16 67.56,-8.60 72.60,-8.60 72.60,-3.56 76.16,0.00 72.60,3.56 72.60,8.60 67.56,8.60 64.00,12.16 60.44,8.60 55.40,8.60 55.40,3.56 51.84,0.00 55.40,-3.56 55.40,-8.60 60.44,-8.60"/>
+                                            <polygon points="0.00,51.84 3.56,55.40 8.60,55.40 8.60,60.44 12.16,64.00 8.60,67.56 8.60,72.60 3.56,72.60 0.00,76.16 -3.56,72.60 -8.60,72.60 -8.60,67.56 -12.16,64.00 -8.60,60.44 -8.60,55.40 -3.56,55.40"/>
+                                            <polygon points="64.00,51.84 67.56,55.40 72.60,55.40 72.60,60.44 76.16,64.00 72.60,67.56 72.60,72.60 67.56,72.60 64.00,76.16 60.44,72.60 55.40,72.60 55.40,67.56 51.84,64.00 55.40,60.44 55.40,55.40 60.44,55.40"/>
+                                            <path d="M32 0V12.16M32 64V51.84M0 32H12.16M64 32H51.84"/>
+                                        </g>
+                                    </pattern>
+                                </defs>
+                                <rect width="100%" height="100%" fill="url(#khatam-about)"/>
+                            </svg>
+                            <svg class="icon-10 quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+                                <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+                            </svg>
+                            <blockquote>“<span data-i18n="about.quote">Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.</span>”</blockquote>
+                            <p class="quote-source">— <span data-i18n="about.quoteSource">HR. Ahmad</span></p>
+                            <figcaption>
+                                <span class="quote-note" data-i18n="about.founderNote">Catatan pendiri</span>
+                                <span class="quote-founders-name" data-i18n="about.founderName">Reza Nurfachmi</span>
+                                <span class="quote-founders-role" data-i18n="about.founderRole">Penggagas Nurfachmi Institute</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISI & MISI -->
+            <section id="vision" class="section vision">
+                <div class="container-lg">
+                    <div class="reveal">
+                        <div class="section-heading centered">
+                            <span class="eyebrow" data-i18n="vision.eyebrow">Visi &amp; Misi</span>
+                            <h2 data-i18n="vision.vision">Menjadi institusi pendidikan keterampilan yang menerangi — melahirkan insan berilmu, beradab, dan bermanfaat bagi umat.</h2>
+                        </div>
+                    </div>
+
+                    <div class="reveal mission-block">
+                        <h3 class="mission-label" data-i18n="vision.missionLabel">Misi</h3>
+                        <ol class="mission-list">
+                            <li>
+                                <span class="mission-number">
+                                    <svg viewBox="0 0 44 44" aria-hidden="true">
+                                        <polygon points="22.00,1.00 28.15,7.15 36.85,7.15 36.85,15.85 43.00,22.00 36.85,28.15 36.85,36.85 28.15,36.85 22.00,43.00 15.85,36.85 7.15,36.85 7.15,28.15 1.00,22.00 7.15,15.85 7.15,7.15 15.85,7.15" fill="currentColor"/>
+                                    </svg>
+                                    <span>1</span>
+                                </span>
+                                <p data-i18n="vision.missions.0">Menyelenggarakan pelatihan keterampilan yang aplikatif dan relevan dengan kebutuhan zaman.</p>
+                            </li>
+                            <li>
+                                <span class="mission-number">
+                                    <svg viewBox="0 0 44 44" aria-hidden="true">
+                                        <polygon points="22.00,1.00 28.15,7.15 36.85,7.15 36.85,15.85 43.00,22.00 36.85,28.15 36.85,36.85 28.15,36.85 22.00,43.00 15.85,36.85 7.15,36.85 7.15,28.15 1.00,22.00 7.15,15.85 7.15,7.15 15.85,7.15" fill="currentColor"/>
+                                    </svg>
+                                    <span>2</span>
+                                </span>
+                                <p data-i18n="vision.missions.1">Menanamkan adab dan nilai-nilai Islam dalam setiap proses belajar.</p>
+                            </li>
+                            <li>
+                                <span class="mission-number">
+                                    <svg viewBox="0 0 44 44" aria-hidden="true">
+                                        <polygon points="22.00,1.00 28.15,7.15 36.85,7.15 36.85,15.85 43.00,22.00 36.85,28.15 36.85,36.85 28.15,36.85 22.00,43.00 15.85,36.85 7.15,36.85 7.15,28.15 1.00,22.00 7.15,15.85 7.15,7.15 15.85,7.15" fill="currentColor"/>
+                                    </svg>
+                                    <span>3</span>
+                                </span>
+                                <p data-i18n="vision.missions.2">Membangun komunitas pembelajar yang saling menguatkan dan berbagi.</p>
+                            </li>
+                            <li>
+                                <span class="mission-number">
+                                    <svg viewBox="0 0 44 44" aria-hidden="true">
+                                        <polygon points="22.00,1.00 28.15,7.15 36.85,7.15 36.85,15.85 43.00,22.00 36.85,28.15 36.85,36.85 28.15,36.85 22.00,43.00 15.85,36.85 7.15,36.85 7.15,28.15 1.00,22.00 7.15,15.85 7.15,7.15 15.85,7.15" fill="currentColor"/>
+                                    </svg>
+                                    <span>4</span>
+                                </span>
+                                <p data-i18n="vision.missions.3">Menjembatani lulusan menuju karya, karier, dan usaha yang berkah.</p>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROGRAM -->
+            <section id="programs" class="section programs">
+                <div class="container-lg">
+                    <div class="reveal">
+                        <div class="section-heading centered">
+                            <span class="eyebrow" data-i18n="programs.eyebrow">Program</span>
+                            <h2 data-i18n="programs.title">Bidang keterampilan yang kami siapkan</h2>
+                            <div class="star-divider" aria-hidden="true">
+                                <span class="star-line star-line-left"></span>
+                                <svg viewBox="0 0 20 20"><polygon points="10.00,1.00 12.64,3.64 16.36,3.64 16.36,7.36 19.00,10.00 16.36,12.64 16.36,16.36 12.64,16.36 10.00,19.00 7.36,16.36 3.64,16.36 3.64,12.64 1.00,10.00 3.64,7.36 3.64,3.64 7.36,3.64" fill="currentColor"/></svg>
+                                <span class="star-line star-line-right"></span>
+                            </div>
+                            <p class="section-subtitle" data-i18n="programs.subtitle">Program dirancang bertahap — dari dasar hingga mahir — dengan proyek nyata di setiap tingkatnya.</p>
+                        </div>
+                    </div>
+
+                    <div class="program-grid">
+                        <div class="reveal">
+                            <article class="program-card">
+                                <div class="program-top">
+                                    <span class="program-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>
+                                        </svg>
+                                    </span>
+                                    <a href="#seed" class="program-badge-seed" data-i18n="programs.items.0.seed">Sudah berjalan · BE Learn</a>
+                                </div>
+                                <h3 data-i18n="programs.items.0.title">Teknologi &amp; Digital</h3>
+                                <p data-i18n="programs.items.0.description">Pemrograman, desain digital, dan literasi teknologi untuk berkarya di era digital.</p>
+                                <ul class="program-topics">
+                                    <li data-i18n="programs.items.0.topics.0">Backend Engineering</li>
+                                    <li data-i18n="programs.items.0.topics.1">Desain grafis</li>
+                                    <li data-i18n="programs.items.0.topics.2">Literasi AI</li>
+                                </ul>
+                            </article>
+                        </div>
+
+                        <div class="reveal">
+                            <article class="program-card">
+                                <div class="program-top">
+                                    <span class="program-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="m5 8 6 6"/>
+                                            <path d="m4 14 6-6 2-3"/>
+                                            <path d="M2 5h12"/>
+                                            <path d="M7 2h1"/>
+                                            <path d="m22 22-5-10-5 10"/>
+                                            <path d="M14 18h6"/>
+                                        </svg>
+                                    </span>
+                                    <span class="program-badge-soon" data-i18n="programs.soon">Segera hadir</span>
+                                </div>
+                                <h3 data-i18n="programs.items.1.title">Bahasa</h3>
+                                <p data-i18n="programs.items.1.description">Bahasa Arab dan Inggris sebagai kunci membuka khazanah ilmu dan peluang global.</p>
+                                <ul class="program-topics">
+                                    <li data-i18n="programs.items.1.topics.0">Bahasa Arab</li>
+                                    <li data-i18n="programs.items.1.topics.1">Bahasa Inggris</li>
+                                    <li data-i18n="programs.items.1.topics.2">Public speaking</li>
+                                </ul>
+                            </article>
+                        </div>
+
+                        <div class="reveal">
+                            <article class="program-card">
+                                <div class="program-top">
+                                    <span class="program-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>
+                                            <circle cx="12" cy="12" r="10"/>
+                                        </svg>
+                                    </span>
+                                    <span class="program-badge-soon" data-i18n="programs.soon">Segera hadir</span>
+                                </div>
+                                <h3 data-i18n="programs.items.2.title">Kepemimpinan &amp; Adab</h3>
+                                <p data-i18n="programs.items.2.description">Membentuk karakter pemimpin yang amanah, rendah hati, dan berwawasan luas.</p>
+                                <ul class="program-topics">
+                                    <li data-i18n="programs.items.2.topics.0">Adab penuntut ilmu</li>
+                                    <li data-i18n="programs.items.2.topics.1">Kepemimpinan</li>
+                                    <li data-i18n="programs.items.2.topics.2">Manajemen diri</li>
+                                </ul>
+                            </article>
+                        </div>
+
+                        <div class="reveal">
+                            <article class="program-card">
+                                <div class="program-top">
+                                    <span class="program-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                                            <rect width="20" height="14" x="2" y="6" rx="2"/>
+                                        </svg>
+                                    </span>
+                                    <span class="program-badge-soon" data-i18n="programs.soon">Segera hadir</span>
+                                </div>
+                                <h3 data-i18n="programs.items.3.title">Kewirausahaan</h3>
+                                <p data-i18n="programs.items.3.description">Merintis usaha yang jujur dan berkelanjutan, dari ide hingga produk pertama.</p>
+                                <ul class="program-topics">
+                                    <li data-i18n="programs.items.3.topics.0">Ide &amp; validasi</li>
+                                    <li data-i18n="programs.items.3.topics.1">Pemasaran digital</li>
+                                    <li data-i18n="programs.items.3.topics.2">Muamalah</li>
+                                </ul>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BENIH PERTAMA -->
+            <section id="seed" class="section seed">
+                <div class="container-lg seed-grid">
+                    <div class="reveal">
+                        <div class="section-heading left">
+                            <span class="eyebrow" data-i18n="seed.eyebrow">Benih Pertama</span>
+                            <h2 data-i18n="seed.title">Dari bangku kuliah, untuk rekan seperjuangan</h2>
+                        </div>
+                        <p class="seed-intro" data-i18n="seed.intro">Program Teknologi &amp; Digital bukan sekadar rencana — benihnya sudah tumbuh lebih dulu.</p>
+
+                        <ol class="seed-steps">
+                            <span aria-hidden="true" class="seed-line"></span>
+                            <li>
+                                <span class="seed-number">
+                                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                                        <polygon points="18.00,1.00 22.98,5.98 30.02,5.98 30.02,13.02 35.00,18.00 30.02,22.98 30.02,30.02 22.98,30.02 18.00,35.00 13.02,30.02 5.98,30.02 5.98,22.98 1.00,18.00 5.98,13.02 5.98,5.98 13.02,5.98" fill="currentColor"/>
+                                    </svg>
+                                    <span>1</span>
+                                </span>
+                                <div>
+                                    <h3 data-i18n="seed.steps.0.title">Rasa ingin membantu</h3>
+                                    <p data-i18n="seed.steps.0.description">Berawal dari keinginan membantu rekan-rekan mahasiswa belajar Backend Engineering lebih dalam.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="seed-number">
+                                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                                        <polygon points="18.00,1.00 22.98,5.98 30.02,5.98 30.02,13.02 35.00,18.00 30.02,22.98 30.02,30.02 22.98,30.02 18.00,35.00 13.02,30.02 5.98,30.02 5.98,22.98 1.00,18.00 5.98,13.02 5.98,5.98 13.02,5.98" fill="currentColor"/>
+                                    </svg>
+                                    <span>2</span>
+                                </span>
+                                <div>
+                                    <h3 data-i18n="seed.steps.1.title">Lahirnya UKM</h3>
+                                    <p data-i18n="seed.steps.1.description">Keinginan itu tumbuh menjadi Unit Kegiatan Mahasiswa Backend Engineering di Universitas Yarsi Pratama.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="seed-number">
+                                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                                        <polygon points="18.00,1.00 22.98,5.98 30.02,5.98 30.02,13.02 35.00,18.00 30.02,22.98 30.02,30.02 22.98,30.02 18.00,35.00 13.02,30.02 5.98,30.02 5.98,22.98 1.00,18.00 5.98,13.02 5.98,5.98 13.02,5.98" fill="currentColor"/>
+                                    </svg>
+                                    <span>3</span>
+                                </span>
+                                <div>
+                                    <h3 data-i18n="seed.steps.2.title">Hadirnya BE Learn</h3>
+                                    <p data-i18n="seed.steps.2.description">Banyak yang ingin ikut, tetapi terbentur jadwal. Maka hadirlah BE Learn — platform belajar untuk siapa saja, kapan saja.</p>
+                                </div>
+                            </li>
+                        </ol>
+
+                        <p class="seed-closing">
+                            <svg class="icon-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 20h10"/>
+                                <path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+                                <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
+                                <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+                            </svg>
+                            <span data-i18n="seed.closing">Inilah benih program Teknologi &amp; Digital Nurfachmi Institute — kecil, tapi nyata dan terus bertumbuh.</span>
+                        </p>
+                    </div>
+
+                    <div class="reveal">
+                        <article class="belearn-card">
+                            <div class="belearn-top">
+                                <span class="belearn-badge">
+                                    <span class="belearn-be">BE</span>
+                                    <span class="belearn-learn">Learn</span>
+                                </span>
+                                <span class="belearn-domain">backend.web.id</span>
+                            </div>
+
+                            <p class="belearn-tagline">
+                                <span data-i18n="seed.beLearn.taglineLines.0">Belajar Keras.</span>
+                                <span data-i18n="seed.beLearn.taglineLines.1">Tampil Beda.</span>
+                            </p>
+                            <p class="belearn-subtitle" data-i18n="seed.beLearn.subtitle">Platform belajar dari UKM Backend Engineering — untuk siapa saja, kapan saja</p>
+
+                            <h3 class="belearn-courses-label" data-i18n="seed.beLearn.coursesLabel">Course yang sudah berjalan</h3>
+                            <ul class="belearn-courses">
+                                <li data-i18n="seed.beLearn.courses.0">Git &amp; GitHub</li>
+                                <li data-i18n="seed.beLearn.courses.1">Setup PHP &amp; MySQL</li>
+                                <li data-i18n="seed.beLearn.courses.2">Markdown untuk Pemula</li>
+                                <li data-i18n="seed.beLearn.courses.3">Struktur Data &amp; Algoritma</li>
+                                <li data-i18n="seed.beLearn.courses.4">PlantUML untuk Pemula</li>
+                            </ul>
+
+                            <ul class="belearn-features">
+                                <li>
+                                    <svg class="icon-4 belearn-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                    <span data-i18n="seed.beLearn.features.0">Materi terstruktur, bisa diakses kapan saja</span>
+                                </li>
+                                <li>
+                                    <svg class="icon-4 belearn-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                    <span data-i18n="seed.beLearn.features.1">Tugas yang dinilai langsung oleh pengajar</span>
+                                </li>
+                                <li>
+                                    <svg class="icon-4 belearn-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                                    <span data-i18n="seed.beLearn.features.2">Diskusi privat bersama pengajar</span>
+                                </li>
+                            </ul>
+
+                            <a href="https://backend.web.id" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-pill btn-xl belearn-btn">
+                                <span data-i18n="seed.beLearn.cta">Kunjungi BE Learn</span>
+                                <svg class="icon-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M15 3h6v6"/>
+                                    <path d="M10 14 21 3"/>
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                </svg>
+                            </a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NILAI -->
+            <section id="values" class="section values">
+                <svg aria-hidden="true" class="pattern values-pattern">
+                    <defs>
+                        <pattern id="khatam-values" width="64" height="64" patternUnits="userSpaceOnUse">
+                            <g fill="none" stroke="currentColor" stroke-width="1">
+                                <polygon points="32.00,12.16 37.81,17.97 46.03,17.97 46.03,26.19 51.84,32.00 46.03,37.81 46.03,46.03 37.81,46.03 32.00,51.84 26.19,46.03 17.97,46.03 17.97,37.81 12.16,32.00 17.97,26.19 17.97,17.97 26.19,17.97"/>
+                                <circle cx="32" cy="32" r="7.04"/>
+                                <polygon points="0.00,-12.16 3.56,-8.60 8.60,-8.60 8.60,-3.56 12.16,0.00 8.60,3.56 8.60,8.60 3.56,8.60 0.00,12.16 -3.56,8.60 -8.60,8.60 -8.60,3.56 -12.16,0.00 -8.60,-3.56 -8.60,-8.60 -3.56,-8.60"/>
+                                <polygon points="64.00,-12.16 67.56,-8.60 72.60,-8.60 72.60,-3.56 76.16,0.00 72.60,3.56 72.60,8.60 67.56,8.60 64.00,12.16 60.44,8.60 55.40,8.60 55.40,3.56 51.84,0.00 55.40,-3.56 55.40,-8.60 60.44,-8.60"/>
+                                <polygon points="0.00,51.84 3.56,55.40 8.60,55.40 8.60,60.44 12.16,64.00 8.60,67.56 8.60,72.60 3.56,72.60 0.00,76.16 -3.56,72.60 -8.60,72.60 -8.60,67.56 -12.16,64.00 -8.60,60.44 -8.60,55.40 -3.56,55.40"/>
+                                <polygon points="64.00,51.84 67.56,55.40 72.60,55.40 72.60,60.44 76.16,64.00 72.60,67.56 72.60,72.60 67.56,72.60 64.00,76.16 60.44,72.60 55.40,72.60 55.40,67.56 51.84,64.00 55.40,60.44 55.40,55.40 60.44,55.40"/>
+                                <path d="M32 0V12.16M32 64V51.84M0 32H12.16M64 32H51.84"/>
+                            </g>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#khatam-values)"/>
+                </svg>
+
+                <div class="container-lg">
+                    <div class="reveal">
+                        <div class="section-heading centered values-heading">
+                            <span class="eyebrow" data-i18n="values.eyebrow">Nilai Inti</span>
+                            <h2 data-i18n="values.title">Empat cahaya yang kami pegang</h2>
+                        </div>
+                    </div>
+
+                    <div class="values-grid">
+                        <div class="reveal">
+                            <div class="value-card">
+                                <span class="value-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 7v14"/>
+                                        <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+                                    </svg>
+                                </span>
+                                <h3 data-i18n="values.items.0.title">Ilmu</h3>
+                                <p data-i18n="values.items.0.description">Belajar dengan sungguh-sungguh dan terus bertumbuh sepanjang hayat.</p>
+                            </div>
+                        </div>
+
+                        <div class="reveal">
+                            <div class="value-card">
+                                <span class="value-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                                        <path d="m9 12 2 2 4-4"/>
+                                    </svg>
+                                </span>
+                                <h3 data-i18n="values.items.1.title">Amanah</h3>
+                                <p data-i18n="values.items.1.description">Jujur dan bertanggung jawab atas setiap ilmu dan kepercayaan.</p>
+                            </div>
+                        </div>
+
+                        <div class="reveal">
+                            <div class="value-card">
+                                <span class="value-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+                                        <path d="M20 3v4"/>
+                                        <path d="M22 5h-4"/>
+                                        <path d="M4 17v2"/>
+                                        <path d="M5 18H3"/>
+                                    </svg>
+                                </span>
+                                <h3 data-i18n="values.items.2.title">Ihsan</h3>
+                                <p data-i18n="values.items.2.description">Mengerjakan segala sesuatu dengan sebaik-baiknya, seolah dilihat-Nya.</p>
+                            </div>
+                        </div>
+
+                        <div class="reveal">
+                            <div class="value-card">
+                                <span class="value-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/>
+                                        <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/>
+                                        <path d="m2 15 6 6"/>
+                                        <path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>
+                                    </svg>
+                                </span>
+                                <h3 data-i18n="values.items.3.title">Manfaat</h3>
+                                <p data-i18n="values.items.3.description">Ilmu yang diamalkan dan dibagikan agar berbuah kebaikan bagi sesama.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PERJALANAN -->
+            <section id="journey" class="section roadmap">
+                <div class="container-sm">
+                    <div class="reveal">
+                        <div class="section-heading centered">
+                            <span class="eyebrow" data-i18n="journey.eyebrow">Perjalanan Mimpi</span>
+                            <h2 data-i18n="journey.title">Langkah demi langkah menuju institut</h2>
+                            <div class="star-divider" aria-hidden="true">
+                                <span class="star-line star-line-left"></span>
+                                <svg viewBox="0 0 20 20"><polygon points="10.00,1.00 12.64,3.64 16.36,3.64 16.36,7.36 19.00,10.00 16.36,12.64 16.36,16.36 12.64,16.36 10.00,19.00 7.36,16.36 3.64,16.36 3.64,12.64 1.00,10.00 3.64,7.36 3.64,3.64 7.36,3.64" fill="currentColor"/></svg>
+                                <span class="star-line star-line-right"></span>
+                            </div>
+                            <p class="section-subtitle" data-i18n="journey.subtitle">Mimpi besar dimulai dari langkah kecil. Inilah peta jalan yang sedang kami tempuh.</p>
+                        </div>
+                    </div>
+
+                    <ol class="roadmap-list">
+                        <span aria-hidden="true" class="roadmap-line"></span>
+
+                        <li>
+                            <span aria-hidden="true" class="roadmap-marker marker-done">
+                                <svg viewBox="0 0 40 40">
+                                    <polygon points="20.00,1.00 25.56,6.56 33.44,6.56 33.44,14.44 39.00,20.00 33.44,25.56 33.44,33.44 25.56,33.44 20.00,39.00 14.44,33.44 6.56,33.44 6.56,25.56 1.00,20.00 6.56,14.44 6.56,6.56 14.44,6.56" fill="var(--background)" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="20" cy="20" r="6" fill="currentColor"/>
+                                </svg>
+                            </span>
+                            <div class="reveal">
+                                <span class="roadmap-badge badge-done" data-i18n="journey.status.done">Tercapai</span>
+                                <h3 data-i18n="journey.milestones.0.title">Gagasan</h3>
+                                <p data-i18n="journey.milestones.0.description">Cita-cita dirumuskan: visi, nilai, dan arah Nurfachmi Institute.</p>
+                            </div>
+                        </li>
+
+                        <li>
+                            <span aria-hidden="true" class="roadmap-marker marker-done">
+                                <svg viewBox="0 0 40 40">
+                                    <polygon points="20.00,1.00 25.56,6.56 33.44,6.56 33.44,14.44 39.00,20.00 33.44,25.56 33.44,33.44 25.56,33.44 20.00,39.00 14.44,33.44 6.56,33.44 6.56,25.56 1.00,20.00 6.56,14.44 6.56,6.56 14.44,6.56" fill="var(--background)" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="20" cy="20" r="6" fill="currentColor"/>
+                                </svg>
+                            </span>
+                            <div class="reveal">
+                                <span class="roadmap-badge badge-done" data-i18n="journey.status.done">Tercapai</span>
+                                <h3 data-i18n="journey.milestones.1.title">UKM Backend Engineering</h3>
+                                <p data-i18n="journey.milestones.1.description">Dari rasa ingin membantu rekan mahasiswa, lahir Unit Kegiatan Mahasiswa di Universitas Yarsi Pratama.</p>
+                            </div>
+                        </li>
+
+                        <li>
+                            <span aria-hidden="true" class="roadmap-marker marker-done">
+                                <svg viewBox="0 0 40 40">
+                                    <polygon points="20.00,1.00 25.56,6.56 33.44,6.56 33.44,14.44 39.00,20.00 33.44,25.56 33.44,33.44 25.56,33.44 20.00,39.00 14.44,33.44 6.56,33.44 6.56,25.56 1.00,20.00 6.56,14.44 6.56,6.56 14.44,6.56" fill="var(--background)" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="20" cy="20" r="6" fill="currentColor"/>
+                                </svg>
+                            </span>
+                            <div class="reveal">
+                                <span class="roadmap-badge badge-done" data-i18n="journey.status.done">Tercapai</span>
+                                <h3 data-i18n="journey.milestones.2.title">BE Learn Hadir</h3>
+                                <p data-i18n="journey.milestones.2.description">Agar yang terbentur jadwal tetap bisa belajar — platform untuk siapa saja, kapan saja.</p>
+                            </div>
+                        </li>
+
+                        <li>
+                            <span aria-hidden="true" class="roadmap-marker marker-current">
+                                <svg viewBox="0 0 40 40">
+                                    <polygon points="20.00,1.00 25.56,6.56 33.44,6.56 33.44,14.44 39.00,20.00 33.44,25.56 33.44,33.44 25.56,33.44 20.00,39.00 14.44,33.44 6.56,33.44 6.56,25.56 1.00,20.00 6.56,14.44 6.56,6.56 14.44,6.56" fill="var(--background)" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="20" cy="20" r="6" fill="currentColor" class="marker-pulse"/>
+                                </svg>
+                            </span>
+                            <div class="reveal">
+                                <span class="roadmap-badge badge-current" data-i18n="journey.status.current">Sedang berjalan</span>
+                                <h3 data-i18n="journey.milestones.3.title">Membuka Bidang Lain</h3>
+                                <p data-i18n="journey.milestones.3.description">Menyiapkan program Bahasa, Kepemimpinan &amp; Adab, dan Kewirausahaan.</p>
+                            </div>
+                        </li>
+
+                        <li>
+                            <span aria-hidden="true" class="roadmap-marker marker-next">
+                                <svg viewBox="0 0 40 40">
+                                    <polygon points="20.00,1.00 25.56,6.56 33.44,6.56 33.44,14.44 39.00,20.00 33.44,25.56 33.44,33.44 25.56,33.44 20.00,39.00 14.44,33.44 6.56,33.44 6.56,25.56 1.00,20.00 6.56,14.44 6.56,6.56 14.44,6.56" fill="var(--background)" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </span>
+                            <div class="reveal">
+                                <span class="roadmap-badge badge-next" data-i18n="journey.status.next">Akan datang</span>
+                                <h3 data-i18n="journey.milestones.4.title">Pusat Belajar</h3>
+                                <p data-i18n="journey.milestones.4.description">Ruang belajar fisik pertama, tempat bertemu, berlatih, dan berkarya.</p>
+                            </div>
+                        </li>
+
+                        <li>
+                            <span aria-hidden="true" class="roadmap-marker marker-next">
+                                <svg viewBox="0 0 40 40">
+                                    <polygon points="20.00,1.00 25.56,6.56 33.44,6.56 33.44,14.44 39.00,20.00 33.44,25.56 33.44,33.44 25.56,33.44 20.00,39.00 14.44,33.44 6.56,33.44 6.56,25.56 1.00,20.00 6.56,14.44 6.56,6.56 14.44,6.56" fill="var(--background)" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </span>
+                            <div class="reveal">
+                                <span class="roadmap-badge badge-next" data-i18n="journey.status.next">Akan datang</span>
+                                <h3 data-i18n="journey.milestones.5.title">Nurfachmi Institute</h3>
+                                <p data-i18n="journey.milestones.5.description">Institusi pendidikan keterampilan yang utuh, berdampak, dan berkelanjutan.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section id="contact" class="cta">
+                <div class="reveal cta-wrap">
+                    <div class="cta-card">
+                        <svg aria-hidden="true" class="pattern cta-pattern">
+                            <defs>
+                                <pattern id="khatam-cta" width="64" height="64" patternUnits="userSpaceOnUse">
+                                    <g fill="none" stroke="currentColor" stroke-width="1">
+                                        <polygon points="32.00,12.16 37.81,17.97 46.03,17.97 46.03,26.19 51.84,32.00 46.03,37.81 46.03,46.03 37.81,46.03 32.00,51.84 26.19,46.03 17.97,46.03 17.97,37.81 12.16,32.00 17.97,26.19 17.97,17.97 26.19,17.97"/>
+                                        <circle cx="32" cy="32" r="7.04"/>
+                                        <polygon points="0.00,-12.16 3.56,-8.60 8.60,-8.60 8.60,-3.56 12.16,0.00 8.60,3.56 8.60,8.60 3.56,8.60 0.00,12.16 -3.56,8.60 -8.60,8.60 -8.60,3.56 -12.16,0.00 -8.60,-3.56 -8.60,-8.60 -3.56,-8.60"/>
+                                        <polygon points="64.00,-12.16 67.56,-8.60 72.60,-8.60 72.60,-3.56 76.16,0.00 72.60,3.56 72.60,8.60 67.56,8.60 64.00,12.16 60.44,8.60 55.40,8.60 55.40,3.56 51.84,0.00 55.40,-3.56 55.40,-8.60 60.44,-8.60"/>
+                                        <polygon points="0.00,51.84 3.56,55.40 8.60,55.40 8.60,60.44 12.16,64.00 8.60,67.56 8.60,72.60 3.56,72.60 0.00,76.16 -3.56,72.60 -8.60,72.60 -8.60,67.56 -12.16,64.00 -8.60,60.44 -8.60,55.40 -3.56,55.40"/>
+                                        <polygon points="64.00,51.84 67.56,55.40 72.60,55.40 72.60,60.44 76.16,64.00 72.60,67.56 72.60,72.60 67.56,72.60 64.00,76.16 60.44,72.60 55.40,72.60 55.40,67.56 51.84,64.00 55.40,60.44 55.40,55.40 60.44,55.40"/>
+                                        <path d="M32 0V12.16M32 64V51.84M0 32H12.16M64 32H51.84"/>
+                                    </g>
+                                </pattern>
+                            </defs>
+                            <rect width="100%" height="100%" fill="url(#khatam-cta)"/>
+                        </svg>
+
+                        <svg viewBox="0 0 40 40" aria-hidden="true" class="mark cta-mark">
+                            <polygon points="20.00,1.00 25.56,6.56 33.44,6.56 33.44,14.44 39.00,20.00 33.44,25.56 33.44,33.44 25.56,33.44 20.00,39.00 14.44,33.44 6.56,33.44 6.56,25.56 1.00,20.00 6.56,14.44 6.56,6.56 14.44,6.56" fill="currentColor"/>
+                            <polygon points="20.00,7.50 23.66,11.16 28.84,11.16 28.84,16.34 32.50,20.00 28.84,23.66 28.84,28.84 23.66,28.84 20.00,32.50 16.34,28.84 11.16,28.84 11.16,23.66 7.50,20.00 11.16,16.34 11.16,11.16 16.34,11.16" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+                            <circle cx="20" cy="20" r="4.5" fill="var(--gold)"/>
+                        </svg>
+
+                        <h2 data-i18n="cta.title">Jadilah bagian dari perjalanan ini</h2>
+                        <p class="cta-subtitle" data-i18n="cta.subtitle">Ingin belajar, mengajar, atau mendukung? Kami senang mendengar kabar dari Anda.</p>
+
+                        <div class="cta-actions">
+                            <a id="whatsappCta" href="https://wa.me/6281234567890?text=Assalamu%E2%80%99alaikum%2C%20saya%20tertarik%20dengan%20Nurfachmi%20Institute." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-pill btn-xl">
+                                <svg class="icon-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+                                </svg>
+                                <span data-i18n="cta.whatsapp">Chat WhatsApp</span>
+                            </a>
+                            <a href="mailto:halo@nurfachmi.id" class="btn btn-outline btn-pill btn-xl cta-email">
+                                <svg class="icon-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="20" height="16" x="2" y="4" rx="2"/>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                </svg>
+                                <span data-i18n="cta.email">Kirim Email</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-brand-row">
+                        <svg viewBox="0 0 40 40" aria-hidden="true" class="mark footer-mark">
+                            <polygon points="20.00,1.00 25.56,6.56 33.44,6.56 33.44,14.44 39.00,20.00 33.44,25.56 33.44,33.44 25.56,33.44 20.00,39.00 14.44,33.44 6.56,33.44 6.56,25.56 1.00,20.00 6.56,14.44 6.56,6.56 14.44,6.56" fill="currentColor"/>
+                            <polygon points="20.00,7.50 23.66,11.16 28.84,11.16 28.84,16.34 32.50,20.00 28.84,23.66 28.84,28.84 23.66,28.84 20.00,32.50 16.34,28.84 11.16,28.84 11.16,23.66 7.50,20.00 11.16,16.34 11.16,11.16 16.34,11.16" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+                            <circle cx="20" cy="20" r="4.5" fill="var(--gold)"/>
+                        </svg>
+                        <span class="footer-brand-name">Nurfachmi Institute</span>
+                    </div>
+                    <p class="footer-tagline" data-i18n="footer.tagline">Ilmu yang menerangi, adab yang meninggikan.</p>
+                    <p class="footer-prayer" data-i18n="footer.prayer">Rabbi zidni ‘ilma — Ya Rabb, tambahkanlah ilmu kepadaku.</p>
+                </div>
+
+                <ul class="footer-socials">
+                    <li>
+                        <a href="https://instagram.com/nurfachmi.institute" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                            <svg class="icon-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://youtube.com/@nurfachmiinstitute" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+                            <svg class="icon-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/>
+                                <path d="m10 15 5-3-5-3z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:halo@nurfachmi.id" aria-label="Email">
+                            <svg class="icon-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p>© <span id="year">2026</span> Nurfachmi Institute. <span data-i18n="footer.rights">Seluruh hak cipta dilindungi.</span></p>
+                    <a href="/login" class="footer-login" data-i18n="footer.login">Masuk</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
